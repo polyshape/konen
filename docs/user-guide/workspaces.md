@@ -64,3 +64,13 @@ Here, `researcher` is the agent identifier and `gpt_luna` is the engine identifi
 Each file has its own `version` field, reserved for identifying changes to that file's format. Konen writes `"1.0"` when it creates each file, yet the value can be chosen manually. The field is separate from the Konen package version.
 
 ## Creating and reloading a workspace
+
+To create a workspace and start a session, pass a new directory path to `konen`. The following command creates `workspace/` in the current directory.
+
+```bash
+konen workspace
+```
+
+To open an existing workspace, pass its path to the same command. If you omit the path, Konen uses the current directory. At the Konen prompt, use `/workspace` to see the workspace paths and the counts of configured agents, engines, and mappings.
+
+If you edit a file in `config/` during a session, use `/reload` to apply the changes. Konen rereads the three configuration files, clears provider continuation state, and keeps the session's transcript history.
