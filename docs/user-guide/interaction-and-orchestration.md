@@ -25,3 +25,11 @@ konen[philosopher]> What would count as evidence of AI consciousness?
 Konen sends the prompt and the context for the turn to the active agent's assigned engine. It adds the completed turn to the transcript history and displays the response in a panel labeled with the agent's name and identifier.
 
 ## Using earlier agent outputs
+
+By default, Konen uses all earlier completed turns in the session as context for the active agent. This lets one agent build on an earlier response from another agent.
+
+Suppose the exchange with the philosopher above was turn 1. Enter `/turn 1` to review it, then enter `/agent select ai_scientist` to switch agents. At the new prompt, ask the AI scientist to use the philosopher's response.
+
+```text
+konen[ai_scientist]> Propose an experiment based on one criterion in the philosopher's response.
+```
