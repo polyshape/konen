@@ -1,6 +1,6 @@
 [project]
 name = "konen"
-version = "0.2.0"
+version = "0.3.0"
 description = "Human-centered star-graph orchestration of AI agents"
 readme = "README.md"
 authors = [
