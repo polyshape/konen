@@ -2,7 +2,7 @@ import konen
 
 
 def test_package_imports() -> None:
-    assert konen.__version__ == "0.2.0"
+    assert konen.__version__ == "0.3.0"
 
 
 def test_public_exports() -> None:

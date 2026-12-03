@@ -26,7 +26,7 @@ def _fake_builder(kwargs: dict[str, Any]) -> LLMEngine:
 
 
 def test_engine_factory_default_families() -> None:
-    assert set(EngineFactory._builders) == {"claude", "gemini", "gpt", "kimi"}
+    assert set(EngineFactory._builders) == {"claude", "gemini", "gpt", "kimi", "qwen"}
 
 
 def test_engine_factory_register(monkeypatch: pytest.MonkeyPatch) -> None:

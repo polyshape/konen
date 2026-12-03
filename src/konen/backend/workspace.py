@@ -506,7 +506,7 @@ class Workspace:
                         "properties": {
                             "model_family": {
                                 "type": "string",
-                                "enum": ["claude", "gemini", "gpt", "kimi"],
+                                "enum": ["claude", "gemini", "gpt", "kimi", "qwen"],
                             },
                             "model_name": {"type": "string"},
                             "config": {"type": "object"},

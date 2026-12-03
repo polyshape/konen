@@ -292,14 +292,15 @@ class KonenCLI:
     def _add_engine(self) -> None:
         """Interactively add an engine to the workspace."""
         engine_uid = self._prompt_required("Engine UID: ")
+        model_families = ("claude", "gemini", "gpt", "kimi", "qwen")
         model_family = self.session.prompt(
             "Model family: ",
-            completer=WordCompleter(
-                ["claude", "gemini", "gpt", "kimi"], ignore_case=False
-            ),
+            completer=WordCompleter(model_families, ignore_case=False),
         ).strip()
-        if model_family not in {"claude", "gemini", "gpt", "kimi"}:
-            raise ValueError("Model family must be one of: claude, gemini, gpt, kimi.")
+        if model_family not in model_families:
+            raise ValueError(
+                f"Model family must be one of: {', '.join(model_families)}."
+            )
 
         model_name = self._prompt_required("Model name: ")
         config_text = self.session.prompt(
@@ -313,7 +314,11 @@ class KonenCLI:
             model_name=model_name,
             config=config,
         )
-        self._reload_runtime()
+        try:
+            self._reload_runtime()
+        except Exception:
+            self.workspace.remove_engine(engine_uid)
+            raise
         self.renderer.show_info(f"Engine '{engine_uid}' added.")
 
     def _remove_engine(self, engine_uid: str) -> None:

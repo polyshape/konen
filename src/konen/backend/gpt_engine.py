@@ -17,10 +17,18 @@ class GPTEngine(LLMEngine):
         super().__post_init__()
 
     def _initialize_client(self) -> OpenAI:
+        """Initialize the OpenAI client from engine configuration."""
+        client_kwargs: dict[str, Any] = {}
+
         api_key = self.config.get("api_key")
-        if api_key is None:
-            return OpenAI()
-        return OpenAI(api_key=api_key)
+        if api_key is not None:
+            client_kwargs["api_key"] = api_key
+
+        base_url = self.config.get("base_url")
+        if base_url is not None:
+            client_kwargs["base_url"] = base_url
+
+        return OpenAI(**client_kwargs)
 
     def generate_response(
         self,

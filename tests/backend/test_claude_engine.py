@@ -119,7 +119,17 @@ def test_claude_engine_client_default(monkeypatch: pytest.MonkeyPatch) -> None:
     assert calls == [{}]
 
 
-def test_claude_engine_client_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize(
+    "client_config",
+    [
+        {"api_key": "test-api-key"},
+        {"base_url": "https://claude.example.com"},
+        {"api_key": "test-api-key", "base_url": "https://claude.example.com"},
+    ],
+)
+def test_claude_engine_client_config(
+    monkeypatch: pytest.MonkeyPatch, client_config: dict[str, str]
+) -> None:
     calls: list[dict[str, Any]] = []
     client = object()
 
@@ -132,12 +142,12 @@ def test_claude_engine_client_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
     engine = ClaudeEngine(
         model_family="claude",
         model_name="claude-sonnet-5",
-        config={"max_tokens": 16000, "api_key": "test-api-key"},
+        config={"max_tokens": 16000, **client_config},
         uid="claude-analysis",
     )
 
     assert engine.client is client
-    assert calls == [{"api_key": "test-api-key"}]
+    assert calls == [client_config]
 
 
 def test_claude_engine_prepare_provider_state() -> None:
