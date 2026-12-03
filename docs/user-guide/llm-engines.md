@@ -4,7 +4,7 @@ An LLM engine sends requests to a model provider and returns the model's respons
 
 ## Model family, model name, and configuration
 
-The `model_family` field tells Konen which provider to contact. Konen supports `claude`, `gemini`, `gpt`, and `kimi`. The `model_name` field identifies the model to request from that provider. The optional `config` object holds settings that depend on the provider and model.
+The `model_family` field tells Konen which provider to contact. Konen supports `claude`, `gemini`, `gpt`, `kimi`, and `qwen`. The `model_name` field identifies the model to request from that provider. The optional `config` object holds settings that depend on the provider and model.
 
 Konen reads these fields from the `engines` object in `config/engines.json`. Suppose it contains the following entry for an engine with the identifier `gpt_luna`.
 
@@ -22,6 +22,8 @@ Konen reads these fields from the `engines` object in `config/engines.json`. Sup
 
 This engine requests a response from OpenAI's `gpt-6-luna` with `reasoning_effort` set to `high`. At the Konen prompt, enter `/engine show gpt_luna` to see the engine's model family, model name, and configuration.
 
+Use `config.base_url` to override the base URL for any engine. If you omit it, the engine uses its environment setting or default URL. For Qwen, set `QWEN_BASE_URL` if you omit `config.base_url`.
+
 ## Provider credentials
 
 Set the API keys for the engines in your workspace in the shell where you start Konen. This keeps the keys out of `config/engines.json`. For the `gpt_luna` engine above, set `OPENAI_API_KEY`.
@@ -32,6 +34,7 @@ Set the API keys for the engines in your workspace in the shell where you start 
 | `gemini` | `GEMINI_API_KEY` or `GOOGLE_API_KEY`. If both are set, `GOOGLE_API_KEY` takes precedence. |
 | `gpt` | `OPENAI_API_KEY` |
 | `kimi` | `KIMI_API_KEY` |
+| `qwen` | `QWEN_API_KEY` |
 
 ## Engine responses
 
