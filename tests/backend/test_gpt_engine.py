@@ -83,7 +83,17 @@ def test_gpt_engine_client_default(monkeypatch: pytest.MonkeyPatch) -> None:
     assert calls == [{}]
 
 
-def test_gpt_engine_client_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize(
+    "config",
+    [
+        {"api_key": "test-api-key"},
+        {"base_url": "https://gpt.example.com/v1"},
+        {"api_key": "test-api-key", "base_url": "https://gpt.example.com/v1"},
+    ],
+)
+def test_gpt_engine_client_config(
+    monkeypatch: pytest.MonkeyPatch, config: dict[str, str]
+) -> None:
     calls: list[dict[str, Any]] = []
     client = object()
 
@@ -96,12 +106,12 @@ def test_gpt_engine_client_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
     engine = GPTEngine(
         model_family="gpt",
         model_name="gpt-5.6-luna",
-        config={"api_key": "test-api-key"},
+        config=config,
         uid="gpt-analysis",
     )
 
     assert engine.client is client
-    assert calls == [{"api_key": "test-api-key"}]
+    assert calls == [config]
 
 
 def test_gpt_engine_generate(monkeypatch: pytest.MonkeyPatch) -> None:

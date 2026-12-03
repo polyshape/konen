@@ -6,6 +6,7 @@ from .gemini_engine import GeminiEngine
 from .gpt_engine import GPTEngine
 from .kimi_engine import KimiEngine
 from .llm_engine import LLMEngine
+from .qwen_engine import QwenEngine
 
 
 class EngineFactory:
@@ -80,8 +81,16 @@ class EngineFactory:
         EngineFactory._validate_builder_kwargs(kwargs)
         return KimiEngine(**kwargs)
 
+    @staticmethod
+    def _qwen_engine_builder(kwargs: dict[str, Any]) -> LLMEngine:
+        kwargs = dict(kwargs)
+        kwargs["model_family"] = "qwen"
+        EngineFactory._validate_builder_kwargs(kwargs)
+        return QwenEngine(**kwargs)
+
 
 EngineFactory.register("claude", EngineFactory._claude_engine_builder)
 EngineFactory.register("gemini", EngineFactory._gemini_engine_builder)
 EngineFactory.register("gpt", EngineFactory._gpt_engine_builder)
 EngineFactory.register("kimi", EngineFactory._kimi_engine_builder)
+EngineFactory.register("qwen", EngineFactory._qwen_engine_builder)

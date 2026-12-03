@@ -17,10 +17,18 @@ class GeminiEngine(LLMEngine):
         super().__post_init__()
 
     def _initialize_client(self) -> genai.Client:
+        """Initialize the Gemini client from engine configuration."""
+        client_kwargs: dict[str, Any] = {}
+
         api_key = self.config.get("api_key")
-        if api_key is None:
-            return genai.Client()
-        return genai.Client(api_key=api_key)
+        if api_key is not None:
+            client_kwargs["api_key"] = api_key
+
+        base_url = self.config.get("base_url")
+        if base_url is not None:
+            client_kwargs["http_options"] = genai.types.HttpOptions(base_url=base_url)
+
+        return genai.Client(**client_kwargs)
 
     def generate_response(
         self,

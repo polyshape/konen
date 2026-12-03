@@ -16,6 +16,7 @@ from .llm_response import LLMResponse
 from .orchestrator import Orchestrator
 from .provider_history import ProviderHistory
 from .provider_round import ProviderRound
+from .qwen_engine import QwenEngine
 from .transcript_history import TranscriptHistory
 from .transcript_round import TranscriptRound
 from .workspace import Workspace
@@ -37,6 +38,7 @@ __all__ = [
     "Orchestrator",
     "ProviderHistory",
     "ProviderRound",
+    "QwenEngine",
     "TranscriptHistory",
     "TranscriptRound",
     "Workspace",

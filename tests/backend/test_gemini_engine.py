@@ -2,6 +2,7 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from google.genai.types import HttpOptions
 
 import konen.backend.gemini_engine as gemini_engine_module
 from konen import GeminiEngine
@@ -95,7 +96,28 @@ def test_gemini_engine_client_default(monkeypatch: pytest.MonkeyPatch) -> None:
     assert calls == [{}]
 
 
-def test_gemini_engine_client_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize(
+    ("config", "client_kwargs"),
+    [
+        ({"api_key": "test-api-key"}, {"api_key": "test-api-key"}),
+        (
+            {"base_url": "https://gemini.example.com"},
+            {"http_options": HttpOptions(base_url="https://gemini.example.com")},
+        ),
+        (
+            {"api_key": "test-api-key", "base_url": "https://gemini.example.com"},
+            {
+                "api_key": "test-api-key",
+                "http_options": HttpOptions(base_url="https://gemini.example.com"),
+            },
+        ),
+    ],
+)
+def test_gemini_engine_client_config(
+    monkeypatch: pytest.MonkeyPatch,
+    config: dict[str, str],
+    client_kwargs: dict[str, Any],
+) -> None:
     calls: list[dict[str, Any]] = []
     client = object()
 
@@ -108,12 +130,12 @@ def test_gemini_engine_client_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
     engine = GeminiEngine(
         model_family="gemini",
         model_name="gemini-3.5-flash-lite",
-        config={"api_key": "test-api-key"},
+        config=config,
         uid="gemini-analysis",
     )
 
     assert engine.client is client
-    assert calls == [{"api_key": "test-api-key"}]
+    assert calls == [client_kwargs]
 
 
 def test_gemini_engine_generate(monkeypatch: pytest.MonkeyPatch) -> None:
